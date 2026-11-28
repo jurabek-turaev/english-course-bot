@@ -1,6 +1,6 @@
-# English with Bekhruz bot
+# English Course Bot
 
-Ustozning kurslarini sotadigan Telegram bot: Listening Marafon (yopiq kanal), Speaking Grammar Book (sotib olish yoki 10 ta do'st taklif qilish evaziga), Maxsus taklif (ikkalasi birga).
+Kurs sotuvlari uchun Telegram bot:
 
 Stack: Python 3.13, aiogram 3, aiosqlite, uv, Docker.
 
