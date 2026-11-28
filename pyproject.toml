@@ -1,0 +1,26 @@
+[project]
+name = "english-course-bot"
+version = "0.1.0"
+description = "English with Bekhruz — Telegram sales bot"
+requires-python = ">=3.13"
+dependencies = [
+    "aiogram>=3.34.0",
+    "aiosqlite>=0.22.1",
+    "openpyxl>=3.1.5",
+    "pydantic-settings>=2.16.3",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC"]
