@@ -44,7 +44,7 @@ class Product:
     title: str
     description: str
     price: int
-    cover_file_id: str | None
+    cover_file_ids: list[str]  # 0..10 photos; stored as JSON in products.cover_file_id
 
 
 @dataclass(slots=True, frozen=True)
@@ -112,17 +112,26 @@ class UserRepo:
         return await self.db.fetchall(
             """
             SELECT u.tg_id, u.username, u.full_name,
-                   datetime(u.created_at, '+5 hours') AS created_at_local,
+                   u.created_at,
                    u.referrer_id, u.trial_used,
                    (SELECT COUNT(*) FROM referrals r WHERE r.referrer_id = u.tg_id) AS referrals,
-                   (SELECT p.source FROM purchases p
-                     WHERE p.user_id = u.tg_id AND p.product_code = 'listening') AS listening,
-                   (SELECT p.source FROM purchases p
-                     WHERE p.user_id = u.tg_id AND p.product_code = 'book') AS book
+                   l.source AS listening, l.created_at AS listening_at,
+                   b.source AS book, b.created_at AS book_at
               FROM users u
+              LEFT JOIN purchases l ON l.user_id = u.tg_id AND l.product_code = 'listening'
+              LEFT JOIN purchases b ON b.user_id = u.tg_id AND b.product_code = 'book'
              ORDER BY u.created_at
             """
         )
+
+
+def _parse_covers(value: str | None) -> list[str]:
+    """Column holds a JSON list; older versions stored a single bare file_id."""
+    if not value:
+        return []
+    if value.startswith("["):
+        return list(json.loads(value))
+    return [value]
 
 
 class ProductRepo:
@@ -132,7 +141,11 @@ class ProductRepo:
     @staticmethod
     def _to_product(row: aiosqlite.Row) -> Product:
         return Product(
-            row["code"], row["title"], row["description"], row["price"], row["cover_file_id"]
+            row["code"],
+            row["title"],
+            row["description"],
+            row["price"],
+            _parse_covers(row["cover_file_id"]),
         )
 
     async def get(self, code: str) -> Product | None:
@@ -151,10 +164,9 @@ class ProductRepo:
     async def set_price(self, code: str, price: int) -> None:
         await self.db.execute("UPDATE products SET price = ? WHERE code = ?", (price, code))
 
-    async def set_cover(self, code: str, file_id: str | None) -> None:
-        await self.db.execute(
-            "UPDATE products SET cover_file_id = ? WHERE code = ?", (file_id, code)
-        )
+    async def set_covers(self, code: str, file_ids: list[str]) -> None:
+        value = json.dumps(file_ids) if file_ids else None
+        await self.db.execute("UPDATE products SET cover_file_id = ? WHERE code = ?", (value, code))
 
 
 class PaymentRepo:
@@ -210,6 +222,17 @@ class PaymentRepo:
             "SELECT * FROM payments WHERE status = 'pending' ORDER BY id LIMIT ?", (limit,)
         )
         return [self._to_payment(r) for r in rows]
+
+    async def export_rows(self) -> list[aiosqlite.Row]:
+        return await self.db.fetchall(
+            """
+            SELECT p.id, p.user_id, u.username, u.full_name, p.product_code, p.amount,
+                   p.status, p.created_at, p.reviewed_at
+              FROM payments p
+              LEFT JOIN users u ON u.tg_id = p.user_id
+             ORDER BY p.id
+            """
+        )
 
     async def stats(self) -> dict[str, tuple[int, int]]:
         """status -> (count, total amount)."""

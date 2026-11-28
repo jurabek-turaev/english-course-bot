@@ -16,7 +16,7 @@ from app.states import QuestionStates
 log = logging.getLogger(__name__)
 router = Router(name="user.question")
 
-QUESTION_CONTENT = F.text | F.photo | F.voice | F.video | F.document | F.audio
+QUESTION_CONTENT = F.text | F.photo | F.voice | F.video | F.video_note | F.document | F.audio
 
 
 @router.message(F.text == texts.BTN_ASK)

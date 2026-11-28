@@ -1,15 +1,13 @@
 """Reusable screens shown to users."""
 
 from aiogram import Bot
-from aiogram.types import ReplyKeyboardMarkup
+from aiogram.types import InputMediaPhoto, ReplyKeyboardMarkup
 
 from app import texts
 from app.db.repositories import Repo, SettingKey
 from app.keyboards import callbacks as cb
 from app.keyboards import user as kb
 from app.texts import fmt_price
-
-CAPTION_LIMIT = 1000  # Telegram caption limit is 1024; keep some margin for HTML
 
 
 async def get_sites(repo: Repo) -> list[tuple[str, str]]:
@@ -70,9 +68,14 @@ async def send_product(
         text += texts.PRICE_LINE.format(price=fmt_price(product.price))
 
     markup = kb.product_kb(code, products, owned, trial_used, back_data)
-    if product.cover_file_id:
-        if len(text) <= CAPTION_LIMIT:
-            await bot.send_photo(chat_id, product.cover_file_id, caption=text, reply_markup=markup)
-            return
-        await bot.send_photo(chat_id, product.cover_file_id)
+    covers = product.cover_file_ids
+    if len(covers) == 1 and texts.fits_caption(text):
+        # One message: photo, description as caption, buttons underneath.
+        await bot.send_photo(chat_id, covers[0], caption=text, reply_markup=markup)
+        return
+    if len(covers) == 1:
+        await bot.send_photo(chat_id, covers[0])
+    elif covers:
+        # Telegram albums can't carry inline buttons, so text + buttons follow the album.
+        await bot.send_media_group(chat_id, [InputMediaPhoto(media=fid) for fid in covers[:10]])
     await bot.send_message(chat_id, text, reply_markup=markup)

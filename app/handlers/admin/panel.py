@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import UTC, datetime
 
 from aiogram import Bot, F, Router
 from aiogram.dispatcher.event.bases import SkipHandler
@@ -87,8 +87,9 @@ async def stats(callback: CallbackQuery, bot: Bot, repo: Repo) -> None:
 async def export_users(callback: CallbackQuery, bot: Bot, repo: Repo) -> None:
     await callback.answer("Tayyorlanmoqda...")
     rows = await repo.users.export_rows()
-    data = users_xlsx(rows)
-    filename = f"users_{datetime.now():%Y%m%d_%H%M}.xlsx"
+    data = users_xlsx(rows, await repo.payments.export_rows())
+    now = datetime.now(UTC) + texts.TASHKENT_OFFSET
+    filename = f"users_{now:%Y%m%d_%H%M}.xlsx"
     await bot.send_document(
         callback.from_user.id,
         BufferedInputFile(data, filename),

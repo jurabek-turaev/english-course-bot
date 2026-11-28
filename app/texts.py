@@ -1,5 +1,32 @@
 """User-facing texts (Uzbek). Product descriptions/prices live in the DB and are edited by admin."""
 
+import html
+import re
+from datetime import datetime, timedelta
+
+CAPTION_LIMIT = 1024  # Telegram caption limit, counted on visible text in UTF-16 units
+
+
+def visible_length(html_text: str) -> int:
+    """Length Telegram counts for a caption: tags stripped, entities unescaped, UTF-16 units."""
+    plain = html.unescape(re.sub(r"<[^>]+>", "", html_text))
+    return len(plain.encode("utf-16-le")) // 2
+
+
+def fits_caption(html_text: str) -> bool:
+    return visible_length(html_text) <= CAPTION_LIMIT
+
+
+TASHKENT_OFFSET = timedelta(hours=5)  # Uzbekistan has no DST
+
+
+def fmt_time(utc_value: str | None) -> str:
+    """DB stores UTC 'YYYY-MM-DD HH:MM:SS'; show it in Tashkent time."""
+    if not utc_value:
+        return ""
+    local = datetime.fromisoformat(utc_value) + TASHKENT_OFFSET
+    return local.strftime("%d.%m.%Y %H:%M")
+
 
 def fmt_price(amount: int) -> str:
     return f"{amount:,}".replace(",", " ")
@@ -90,7 +117,7 @@ ASK_UNLOCKED = (
     "❓ Endi istalgan savolingizni ustozga yuborishingiz mumkin — "
     "pastdagi «❓ Ustozga savol» tugmasini bosing."
 )
-BOOK_SENT = "📘 Mana sizning kitobingiz! Yaxshi o'qishlar 🙂"
+BOOK_SENT = "📘 Mana sizning kitobingiz! O'qishlaringizda omad tilaymiz!🙂"
 BOOK_UNAVAILABLE = "⏳ Kitob tez orada yuboriladi."
 
 # --- Referral ---
@@ -116,11 +143,11 @@ REF_REWARDED = "🎉 Tabriklaymiz! Siz {goal} ta do'stingizni taklif qildingiz."
 
 # --- Questions to teacher ---
 ASK_PROMPT = (
-    "✍️ Savolingizni yozing yoki rasm / ovozli xabar / video / fayl yuboring.\n"
+    "✍️ Savolingizni yozing yoki rasm / ovozli xabar / video xabar / video / fayl yuboring.\n"
     "Ustoz tez orada javob beradi."
 )
 ASK_SENT = "✅ Savolingiz ustozga yuborildi. Javobni shu yerda olasiz."
 ASK_ONLY_MARATHON = "Bu funksiya faqat Listening Marafon ishtirokchilari uchun."
 ASK_FAILED = "Savolni yuborib bo'lmadi. Birozdan so'ng qayta urinib ko'ring."
-ASK_UNSUPPORTED = "Iltimos, matn, rasm, ovozli xabar, video yoki fayl yuboring."
+ASK_UNSUPPORTED = "Iltimos, matn, rasm, ovozli xabar, video xabar, video yoki fayl yuboring."
 ANSWER_HEADER = "👨‍🏫 <b>Ustoz javobi</b> (savol #{qid}):"

@@ -55,9 +55,11 @@ def product_edit_kb(code: str, has_cover: bool) -> InlineKeyboardMarkup:
     kb = InlineKeyboardBuilder()
     kb.button(text="✏️ Tavsif", callback_data=AdminCb(section="desc", arg=code))
     kb.button(text="💰 Narx", callback_data=AdminCb(section="price", arg=code))
-    kb.button(text="🖼 Rasm", callback_data=AdminCb(section="cover", arg=code))
+    kb.button(text="🖼 Rasmlar", callback_data=AdminCb(section="cover", arg=code))
     if has_cover:
-        kb.button(text="🗑 Rasmni o'chirish", callback_data=AdminCb(section="cover_del", arg=code))
+        kb.button(
+            text="🗑 Rasmlarni o'chirish", callback_data=AdminCb(section="cover_del", arg=code)
+        )
     if code == "book":
         kb.button(text="📄 Kitob fayli", callback_data=AdminCb(section="bookfile", arg=code))
     kb.button(text="👁 User ko'rinishida", callback_data=AdminCb(section="preview", arg=code))
@@ -108,6 +110,14 @@ def sites_kb() -> InlineKeyboardMarkup:
 def media_collect_kb() -> InlineKeyboardMarkup:
     kb = InlineKeyboardBuilder()
     kb.button(text="💾 Saqlash", callback_data=AdminCb(section="media_save"))
+    kb.button(text="❌ Bekor qilish", callback_data=AdminCb(section="cancel"))
+    kb.adjust(2)
+    return kb.as_markup()
+
+
+def cover_collect_kb(code: str) -> InlineKeyboardMarkup:
+    kb = InlineKeyboardBuilder()
+    kb.button(text="💾 Saqlash", callback_data=AdminCb(section="cover_save", arg=code))
     kb.button(text="❌ Bekor qilish", callback_data=AdminCb(section="cancel"))
     kb.adjust(2)
     return kb.as_markup()

@@ -3,11 +3,11 @@
 import html
 
 from aiogram import Bot
-from aiogram.types import Message
+from aiogram.types import Message, ReplyParameters
 
 from app.db.repositories import Payment, Repo
 from app.keyboards.admin import PRODUCT_LABELS, answer_kb, payment_review_kb
-from app.texts import fmt_price
+from app.texts import fmt_price, fmt_time
 
 
 def user_line(full_name: str, username: str | None, user_id: int) -> str:
@@ -24,7 +24,7 @@ async def send_payment_card(bot: Bot, admin_id: int, repo: Repo, payment: Paymen
         f"{user_line(name, username, payment.user_id)}\n"
         f"📦 {PRODUCT_LABELS.get(payment.product_code, payment.product_code)}\n"
         f"💰 {fmt_price(payment.amount)} so'm\n"
-        f"🕒 {payment.created_at} (UTC)"
+        f"🕒 {fmt_time(payment.created_at)}"
     )
     markup = payment_review_kb(payment.id)
     if payment.receipt_type == "photo":
@@ -61,6 +61,19 @@ async def send_question_card(bot: Bot, admin_id: int, question_id: int, message:
             admin_id, f"{header}\n{body}", reply_markup=markup, protect_content=False
         )
         return sent.message_id
+    if message.video_note:
+        # Round videos can't carry a caption: send the card, then the video as a reply to it.
+        card = await bot.send_message(
+            admin_id, f"{header}\n🎥 Video xabar 👇", reply_markup=markup, protect_content=False
+        )
+        await bot.copy_message(
+            admin_id,
+            message.chat.id,
+            message.message_id,
+            reply_parameters=ReplyParameters(message_id=card.message_id),
+            protect_content=False,
+        )
+        return card.message_id
     body = html.escape(message.caption or "")[:800]
     copied = await bot.copy_message(
         admin_id,
