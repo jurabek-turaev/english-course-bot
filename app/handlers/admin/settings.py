@@ -9,7 +9,6 @@ from aiogram.exceptions import TelegramAPIError
 from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, Message, MessageOriginChannel
 
-from app import texts
 from app.db.repositories import Repo, SettingKey
 from app.handlers.admin.common import show
 from app.keyboards import admin as kb
@@ -133,8 +132,7 @@ async def ask_description(
         "✏️ Yangi tavsifni yuboring.\n\n"
         "• Formatlash (qalin, kursiv, link) saqlanadi.\n"
         f"• Maksimal {DESCRIPTION_LIMIT} belgi.\n"
-        "• Mahsulotda rasm bo'lsa va tavsif ~1000 belgidan qisqa bo'lsa, "
-        "u rasm ostida chiqadi.",
+        "• Mahsulotda rasm bo'lsa, tavsif rasm ostida, bitta xabarda chiqadi.",
         kb.cancel_kb(),
     )
 
@@ -148,15 +146,7 @@ async def save_description(message: Message, bot: Bot, repo: Repo, state: FSMCon
     code = (await state.get_data())["code"]
     await state.clear()
     await repo.products.set_description(code, text)
-    note = ""
-    # ~60 chars reserve for the price line appended under the description.
-    if texts.visible_length(text) > texts.CAPTION_LIMIT - 60:
-        note = (
-            "\n\n⚠️ Tavsif uzun: Telegram rasm ostiga ko'pi bilan 1024 belgi qo'yishga ruxsat "
-            "beradi. Shuning uchun rasm va tavsif alohida xabarlarda chiqadi. Bitta xabarda "
-            "chiqishi uchun tavsifni qisqartiring."
-        )
-    await message.answer("✅ Tavsif saqlandi." + note)
+    await message.answer("✅ Tavsif saqlandi.")
     await send_product_admin(bot, repo, message.chat.id, code)
 
 
@@ -196,9 +186,7 @@ async def ask_cover(
         bot,
         f"🖼 Mahsulot uchun 1–{MAX_COVERS} ta rasm yuboring (rasm sifatida, fayl emas). "
         "Albom qilib birdaniga yuborsangiz ham bo'ladi.\n\n"
-        "• 1 ta rasm: tavsif rasm ostida, tugmalar bilan bitta xabarda chiqadi.\n"
-        "• Bir nechta rasm: avval albom, keyin tavsif va tugmalar chiqadi "
-        "(Telegram albomga tugma qo'shishga ruxsat bermaydi).\n\n"
+        "Rasmlar, tavsif va tugmalar bitta xabarda chiqadi.\n\n"
         "Tugagach «💾 Saqlash» ni bosing. Eski rasmlar almashtiriladi.",
         kb.cover_collect_kb(callback_data.arg),
     )

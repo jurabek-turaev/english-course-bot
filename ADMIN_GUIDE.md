@@ -99,9 +99,7 @@ Uchta mahsulotning har birida quyidagilarni sozlang:
 | 👁 **User ko'rinishida** | Mahsulot userga qanday ko'rinishini ko'rsatadi. «⬅️ Orqaga» sizni admin sahifasiga qaytaradi. |
 
 > 💡 **Rasm va tavsif qanday ko'rinadi:**
-> - **1 ta rasm** bo'lsa: rasm, uning ostida tavsif va tugmalar, hammasi **bitta xabarda** chiqadi.
-> - **Bir nechta rasm** bo'lsa: avval rasmlar albom bo'lib chiqadi, keyin tavsif va tugmalar alohida xabarda keladi. Telegram albomga tugma qo'shishga ruxsat bermaydi.
-> - Telegram rasm ostiga ko'pi bilan **1024 belgi** qo'yishga ruxsat beradi. Tavsif bundan uzun bo'lsa, bot sizni ogohlantiradi va tavsif alohida xabarda chiqadi.
+> Rasmlar (1 ta yoki bir nechta), tavsif va tugmalar **bitta xabarda** chiqadi.
 
 #### 📄 Kitob fayli (faqat Speaking Grammar Book uchun)
 

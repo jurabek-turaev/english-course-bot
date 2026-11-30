@@ -56,6 +56,7 @@ BTN_BACK = "⬅️ Orqaga"
 UNKNOWN = "Kerakli bo'limni tanlash uchun «🏠 Asosiy menyu» tugmasini bosing."
 
 # --- Product views ---
+CARD_ACTIONS = "👇 Kerakli tugmani tanlang:"
 PRICE_LINE = "\n\n💰 Narxi: <b>{price} so'm</b>"
 BTN_TRIAL = "🎁 Bir marta bepul sinab ko'rish"
 BTN_BUY = "💳 {price} so'mga xarid qilish"
