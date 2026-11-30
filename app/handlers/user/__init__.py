@@ -3,7 +3,9 @@ from aiogram.enums import ChatType
 from aiogram.types import Message
 
 from app import texts
+from app.config import Config
 from app.handlers.user import payment, products, question, referral, start
+from app.keyboards.user import reply_kb
 from app.middlewares.subscription import SubscriptionMiddleware
 
 router = Router(name="user")
@@ -19,8 +21,10 @@ fallback_router = Router(name="user.fallback")
 
 
 @fallback_router.message()
-async def fallback(message: Message) -> None:
-    await message.answer(texts.UNKNOWN)
+async def fallback(message: Message, config: Config) -> None:
+    # Also refreshes the keyboard of older users; the admin keeps the admin keyboard.
+    markup = None if message.chat.id == config.admin_id else reply_kb()
+    await message.answer(texts.UNKNOWN, reply_markup=markup)
 
 
 # Order matters: start (menu button) must win over state catch-alls.

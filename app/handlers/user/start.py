@@ -9,9 +9,10 @@ from aiogram.types import CallbackQuery, Message
 from app import texts
 from app.db.repositories import Repo
 from app.keyboards import callbacks as cb
+from app.keyboards.user import reply_kb
 from app.services.referral import parse_ref_payload, register_referral
 from app.services.subscription import is_subscribed
-from app.ui import reply_keyboard_for, send_main_menu, send_subscribe_prompt
+from app.ui import send_main_menu, send_subscribe_prompt
 
 router = Router(name="user.start")
 
@@ -30,7 +31,7 @@ async def on_subscribed(bot: Bot, repo: Repo, user_id: int, full_name: str) -> N
     await bot.send_message(
         user_id,
         texts.WELCOME.format(name=html.escape(full_name)),
-        reply_markup=await reply_keyboard_for(repo, user_id),
+        reply_markup=reply_kb(),
     )
     await send_main_menu(bot, repo, user_id)
 

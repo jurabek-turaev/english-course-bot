@@ -10,7 +10,7 @@ Userlar botga kirib, avval kanalingizga obuna bo'lishadi. Keyin quyidagi bo'liml
 
 | Bo'lim | Nima bo'ladi |
 |---|---|
-| 🎧 **Listening Marafon** | User Day 1 ni bir marta bepul sinab ko'radi. Sotib olsa, yopiq marafon kanaliga qo'shiladi va sizga «❓ Ustozga savol» yubora oladi. |
+| 🎧 **Listening Marafon** | User Day 1 ni bir marta bepul sinab ko'radi. Sotib olsa, yopiq marafon kanaliga qo'shiladi. |
 | 📘 **Speaking Grammar Book** | User kitobni sotib oladi yoki 10 ta do'stini taklif qilib bepul oladi. |
 | 🎁 **Maxsus taklif** | Marafon va kitob birga, bitta narxda. |
 | 🌐 **Saytlar** | Ikkita sayt uchun havola tugmalari. |
@@ -173,7 +173,7 @@ User chek yuborishi bilan bot sizga kartochka yuboradi:
 
 1. Kartangizga shu summa haqiqatan tushganini tekshiring.
 2. **✅ Tasdiqlash** bosilsa, bot o'zi:
-   - **Marafon** uchun userga kanalga kirish linkini yuboradi va unda «❓ Ustozga savol» tugmasi paydo bo'ladi;
+   - **Marafon** uchun userga kanalga kirish linkini yuboradi;
    - **Kitob** uchun kitob faylini yuboradi;
    - **Maxsus taklif** uchun ikkalasini ham yuboradi.
 3. **❌ Rad etish** bosilsa, userga «To'lovingiz rad etildi» degan xabar boradi va u qaytadan to'lov qilib, yangi chek yuborishi mumkin.
@@ -184,7 +184,7 @@ User chek yuborishi bilan bot sizga kartochka yuboradi:
 
 ### ❓ Ustozga savollar
 
-Marafon ishtirokchilari sizga savol yuborishi mumkin: matn, rasm, ovozli xabar, dumaloq video xabar, video yoki fayl. Savol sizga kartochka bo'lib keladi:
+Kanalga obuna bo'lgan **har bir user** pastdagi «❓ Ustozga savol» tugmasi orqali sizga savol yuborishi mumkin (hech narsa sotib olishi shart emas): matn, rasm, ovozli xabar, dumaloq video xabar, video yoki fayl. Savol sizga kartochka bo'lib keladi:
 
 ```
 ❓ Ustozga savol #7

@@ -9,11 +9,10 @@ from app.keyboards import callbacks as cb
 from app.texts import fmt_price
 
 
-def reply_kb(*, has_marathon: bool) -> ReplyKeyboardMarkup:
+def reply_kb() -> ReplyKeyboardMarkup:
     kb = ReplyKeyboardBuilder()
-    if has_marathon:
-        kb.button(text=texts.BTN_ASK)
     kb.button(text=texts.BTN_MENU)
+    kb.button(text=texts.BTN_ASK)
     kb.adjust(1)
     return kb.as_markup(resize_keyboard=True, is_persistent=True)
 

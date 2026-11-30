@@ -1,7 +1,7 @@
 """Reusable screens shown to users."""
 
 from aiogram import Bot
-from aiogram.types import InputMediaPhoto, ReplyKeyboardMarkup
+from aiogram.types import InputMediaPhoto
 
 from app import texts
 from app.db.repositories import Repo, SettingKey
@@ -20,10 +20,6 @@ async def get_sites(repo: Repo) -> list[tuple[str, str]]:
         if url:
             sites.append((await repo.settings.get(title_key) or url, url))
     return sites
-
-
-async def reply_keyboard_for(repo: Repo, user_id: int) -> ReplyKeyboardMarkup:
-    return kb.reply_kb(has_marathon=await repo.purchases.has(user_id, "listening"))
 
 
 async def send_subscribe_prompt(bot: Bot, repo: Repo, chat_id: int) -> None:

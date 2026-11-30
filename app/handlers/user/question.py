@@ -20,10 +20,7 @@ QUESTION_CONTENT = F.text | F.photo | F.voice | F.video | F.video_note | F.docum
 
 
 @router.message(F.text == texts.BTN_ASK)
-async def ask_teacher(message: Message, repo: Repo, state: FSMContext) -> None:
-    if not await repo.purchases.has(message.chat.id, "listening"):
-        await message.answer(texts.ASK_ONLY_MARATHON)
-        return
+async def ask_teacher(message: Message, state: FSMContext) -> None:
     await state.set_state(QuestionStates.waiting)
     await message.answer(texts.ASK_PROMPT, reply_markup=cancel_kb(cb.ASK_CANCEL))
 

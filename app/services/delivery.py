@@ -10,7 +10,7 @@ from aiogram.exceptions import TelegramAPIError
 from app import texts
 from app.config import Config
 from app.db.repositories import PRODUCT_COMPONENTS, Repo, SettingKey
-from app.keyboards.user import reply_kb, url_kb
+from app.keyboards.user import url_kb
 from app.services.media import send_items
 
 log = logging.getLogger(__name__)
@@ -86,10 +86,5 @@ async def grant(repo: Repo, user_id: int, product_code: str, source: str) -> lis
 
 
 async def deliver(bot: Bot, repo: Repo, config: Config, user_id: int, product_code: str) -> None:
-    components = PRODUCT_COMPONENTS[product_code]
-    for component in components:
+    for component in PRODUCT_COMPONENTS[product_code]:
         await DELIVERERS[component](bot, repo, config, user_id)
-    if "listening" in components:
-        await bot.send_message(
-            user_id, texts.ASK_UNLOCKED, reply_markup=reply_kb(has_marathon=True)
-        )

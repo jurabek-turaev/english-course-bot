@@ -51,7 +51,7 @@ async def free_trial(callback: CallbackQuery, bot: Bot, repo: Repo) -> None:
 async def marathon_link(callback: CallbackQuery, bot: Bot, repo: Repo, config: Config) -> None:
     user_id = callback.from_user.id
     if not await repo.purchases.has(user_id, "listening"):
-        await callback.answer(texts.ASK_ONLY_MARATHON, show_alert=True)
+        await callback.answer(texts.MARATHON_ONLY, show_alert=True)
         return
     await callback.answer()
     try:

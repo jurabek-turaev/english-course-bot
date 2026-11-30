@@ -113,10 +113,7 @@ MARATHON_WELCOME = (
 )
 BTN_JOIN_MARATHON = "🚀 Kanalga qo'shilish"
 MARATHON_LINK_ERROR = "⏳ Kanal linki tayyorlanmoqda. Tez orada admin sizga yuboradi."
-ASK_UNLOCKED = (
-    "❓ Endi istalgan savolingizni ustozga yuborishingiz mumkin — "
-    "pastdagi «❓ Ustozga savol» tugmasini bosing."
-)
+MARATHON_ONLY = "Bu funksiya faqat Listening Marafon ishtirokchilari uchun."
 BOOK_SENT = "📘 Mana sizning kitobingiz! O'qishlaringizda omad tilaymiz!🙂"
 BOOK_UNAVAILABLE = "⏳ Kitob tez orada yuboriladi."
 
@@ -147,7 +144,6 @@ ASK_PROMPT = (
     "Ustoz tez orada javob beradi."
 )
 ASK_SENT = "✅ Savolingiz ustozga yuborildi. Javobni shu yerda olasiz."
-ASK_ONLY_MARATHON = "Bu funksiya faqat Listening Marafon ishtirokchilari uchun."
 ASK_FAILED = "Savolni yuborib bo'lmadi. Birozdan so'ng qayta urinib ko'ring."
 ASK_UNSUPPORTED = "Iltimos, matn, rasm, ovozli xabar, video xabar, video yoki fayl yuboring."
 ANSWER_HEADER = "👨‍🏫 <b>Ustoz javobi</b> (savol #{qid}):"
